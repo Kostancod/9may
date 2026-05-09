@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9 Мая — День Победы</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --crimson: #6B0000;
+  --crimson-dark: #4A0000;
+  --gold: #C8922A;
+  --gold-light: #E8B84B;
+  --gold-pale: #F5DFA0;
+  --gold-faint: #FDF6E3;
+  --cream: #FAF5EC;
+  --ink: #1A0A00;
+  --ink-soft: #3D2010;
+  --warm-gray: #8C7B6B;
+}
+
+@media print {
+  body { background: white; padding: 0; gap: 0; }
+  .spread { page-break-after: always; box-shadow: none; margin: 0; }
+  .spread:last-child { page-break-after: avoid; }
+  @page { size: A4 landscape; margin: 0; }
+}
+
+body {
+  background: #100800;
+  font-family: 'PT Serif', Georgia, serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 16px;
+  gap: 28px;
+}
+
+/* A4 landscape = 297×210mm ≈ 1122×794px at 96dpi */
+.spread {
+  width: 1122px;
+  height: 794px;
+  background: var(--cream);
+  box-shadow: 0 8px 48px rgba(0,0,0,0.7);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+}
+
+/* ═══════════════════════════════════════
+   РАЗВОРОТ 1: ОБЛОЖКА + ИСТОРИЯ
+   ═══════════════════════════════════════ */
+
+/* Левая — обложка */
+.cover-panel {
+  width: 440px;
+  flex-shrink: 0;
+  background: #2A0600;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.cover-bg-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg,
+    #0E0200 0%, #3D0800 25%, #6B1000 50%,
+    #3D0800 75%, #0E0200 100%);
+}
+
+.cover-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 260px 180px at 50% 35%, rgba(200,146,42,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 300px 200px at 50% 80%, rgba(200,146,42,0.08) 0%, transparent 70%);
+}
+
+.cover-border {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(200,146,42,0.5);
+  pointer-events: none;
+}
+.cover-border::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 0.5px solid rgba(200,146,42,0.2);
+}
+
+.cover-inner {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  padding: 32px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.cov-stars {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.cov-star {
+  color: var(--gold);
+  filter: drop-shadow(0 0 5px rgba(200,146,42,0.9));
+}
+
+.cov-ribbon {
+  background: var(--gold);
+  color: #3A0000;
+  font-family: 'PT Serif', serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  padding: 6px 28px;
+  margin-bottom: 22px;
+  clip-path: polygon(7px 0%, calc(100% - 7px) 0%, 100% 50%, calc(100% - 7px) 100%, 7px 100%, 0% 50%);
+}
+
+.cov-shadow-year {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 100px;
+  font-weight: 300;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(200,146,42,0.3);
+  line-height: 1;
+  letter-spacing: -6px;
+  margin-bottom: -14px;
+  user-select: none;
+}
+
+.cov-date {
+  font-family: 'Playfair Display', serif;
+  font-size: 80px;
+  font-weight: 900;
+  color: var(--gold-light);
+  line-height: 1;
+  text-shadow:
+    0 0 30px rgba(200,146,42,0.5),
+    0 2px 0 rgba(50,0,0,0.9);
+  letter-spacing: -2px;
+  margin-bottom: 6px;
+}
+
+.cov-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(245,223,160,0.9);
+  letter-spacing: 3px;
+  margin-bottom: 24px;
+}
+
+.cov-divider {
+  width: 140px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin-bottom: 20px;
+}
+
+.cov-tagline {
+  color: rgba(245,223,160,0.65);
+  font-size: 11.5px;
+  letter-spacing: 3px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+}
+
+/* Угловые украшения */
+.cx { position: absolute; z-index: 10; }
+.cx-tl { top: 10px; left: 10px; }
+.cx-tr { top: 10px; right: 10px; transform: scaleX(-1); }
+.cx-bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
+.cx-br { bottom: 10px; right: 10px; transform: scale(-1,-1); }
+.cx svg { width: 28px; height: 28px; }
+
+/* Георгиевская полоса по вертикали справа */
+.geo-stripe-v {
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 14px;
+  background: repeating-linear-gradient(
+    180deg,
+    #080400 0px, #080400 9px,
+    #C8922A 9px, #C8922A 14px,
+    #080400 14px, #080400 18px
+  );
+}
+
+/* Правая панель — история */
+.history-panel {
+  flex: 1;
+  background: var(--cream);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel-header {
+  background: var(--crimson-dark);
+  padding: 18px 36px 16px;
+  position: relative;
+  flex-shrink: 0;
+}
+.panel-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0; height: 2.5px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+}
+.panel-header-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gold-light);
+  letter-spacing: 0.5px;
+}
+.panel-header-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12px;
+  font-style: italic;
+  color: rgba(245,223,160,0.6);
+  margin-top: 2px;
+  letter-spacing: 1.5px;
+}
+.panel-num {
+  position: absolute;
+  right: 36px; top: 50%; transform: translateY(-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px;
+  font-weight: 300;
+  color: rgba(200,146,42,0.15);
+  line-height: 1;
+}
+
+.panel-body {
+  flex: 1;
+  padding: 24px 36px 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Intro quote */
+.intro-q {
+  background: var(--crimson-dark);
+  border-left: 3px solid var(--gold);
+  padding: 14px 18px;
+  flex-shrink: 0;
+}
+.intro-q p {
+  color: rgba(250,245,236,0.9);
+  font-size: 13px;
+  line-height: 1.75;
+  font-style: italic;
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  padding-left: 24px;
+  flex-shrink: 0;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 6px; top: 6px; bottom: 6px; width: 1px;
+  background: linear-gradient(180deg, var(--gold), rgba(200,146,42,0.15));
+}
+.tl-item {
+  position: relative;
+  margin-bottom: 12px;
+}
+.tl-item:last-child { margin-bottom: 0; }
+.tl-dot {
+  position: absolute;
+  left: -19px; top: 5px;
+  width: 8px; height: 8px;
+  background: var(--cream);
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+}
+.tl-year {
+  font-family: 'Playfair Display', serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 1px;
+  margin-bottom: 2px;
+}
+.tl-text {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.two-mini {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.mini-card {
+  background: white;
+  border: 1px solid rgba(200,146,42,0.2);
+  border-top: 2.5px solid var(--gold);
+  padding: 12px 14px;
+}
+.mini-card-t {
+  font-family: 'Playfair Display', serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--crimson-dark);
+  margin-bottom: 5px;
+}
+.mini-card-p {
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: var(--warm-gray);
+}
+
+/* ═══════════════════════════════════════
+   РАЗВОРОТ 2: ГЕРОИ + СИМВОЛЫ/ЗАКЛЮЧЕНИЕ
+   ═══════════════════════════════════════ */
+
+.heroes-panel {
+  width: 540px;
+  flex-shrink: 0;
+  background: var(--cream);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.symbols-panel {
+  flex: 1;
+  background: var(--crimson-dark);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.symbols-panel-glow {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 300px 200px at 50% 30%, rgba(200,146,42,0.1) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Heroes grid */
+.heroes-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  flex-shrink: 0;
+}
+.hero-card {
+  background: var(--crimson-dark);
+  padding: 14px 10px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-card::after {
+  content: '';
+  position: absolute;
+  bottom: -12px; right: -12px;
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  background: rgba(200,146,42,0.07);
+}
+.hero-em { font-size: 24px; margin-bottom: 7px; display: block; }
+.hero-n {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px; font-weight: 700;
+  color: var(--gold-light); margin-bottom: 5px;
+}
+.hero-d { font-size: 11px; color: rgba(245,223,160,0.7); line-height: 1.55; }
+
+/* Values */
+.values-row {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  flex-shrink: 0;
+}
+.val-card {
+  background: var(--gold-faint);
+  border: 1px solid rgba(200,146,42,0.25);
+  padding: 12px 10px;
+  text-align: center;
+}
+.val-em { font-size: 20px; margin-bottom: 5px; display: block; }
+.val-t {
+  font-family: 'Playfair Display', serif;
+  font-size: 12px; font-weight: 700;
+  color: var(--crimson-dark); margin-bottom: 4px;
+}
+.val-p { font-size: 11px; color: var(--warm-gray); line-height: 1.55; }
+
+/* Symbols in right panel */
+.sym-header {
+  padding: 18px 28px 16px;
+  position: relative;
+  flex-shrink: 0;
+  border-bottom: 1px solid rgba(200,146,42,0.3);
+}
+.sym-header-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 700;
+  color: var(--gold-light); letter-spacing: 0.5px;
+}
+.sym-header-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12px; font-style: italic;
+  color: rgba(245,223,160,0.55); margin-top: 2px; letter-spacing: 1.5px;
+}
+.sym-num {
+  position: absolute; right: 28px; top: 50%; transform: translateY(-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px; font-weight: 300;
+  color: rgba(200,146,42,0.12); line-height: 1;
+}
+
+.sym-body {
+  flex: 1;
+  padding: 20px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  z-index: 2;
+}
+
+.sym-card {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(200,146,42,0.15);
+}
+.sym-card:last-of-type { border-bottom: none; padding-bottom: 0; }
+.sym-icon-wrap {
+  width: 40px; height: 40px; flex-shrink: 0;
+  background: rgba(200,146,42,0.12);
+  border: 1px solid rgba(200,146,42,0.3);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.sym-card-t {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px; font-weight: 700;
+  color: var(--gold-light); margin-bottom: 4px;
+}
+.sym-card-p { font-size: 12px; color: rgba(245,223,160,0.65); line-height: 1.6; }
+
+/* Closing quote */
+.closing-quote {
+  background: rgba(0,0,0,0.25);
+  border-left: 3px solid var(--gold);
+  padding: 14px 18px;
+  flex-shrink: 0;
+  position: relative; z-index: 2;
+}
+.cq-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px; font-style: italic;
+  color: var(--gold-pale); line-height: 1.5;
+  margin-bottom: 6px;
+}
+.cq-attr {
+  font-size: 10.5px; color: rgba(245,223,160,0.5);
+  letter-spacing: 2px; text-transform: uppercase;
+}
+
+/* Финальный баннер */
+.finale-bar {
+  flex-shrink: 0;
+  background: rgba(0,0,0,0.3);
+  border-top: 1px solid rgba(200,146,42,0.3);
+  padding: 14px 28px;
+  position: relative; z-index: 2;
+}
+.finale-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 900;
+  color: var(--gold-light);
+  text-shadow: 0 0 20px rgba(200,146,42,0.4);
+  margin-bottom: 6px;
+}
+.finale-actions {
+  display: flex; gap: 20px; flex-wrap: wrap;
+}
+.finale-item {
+  display: flex; align-items: center; gap: 7px;
+  color: rgba(245,223,160,0.75); font-size: 12px;
+}
+.finale-dot {
+  width: 5px; height: 5px;
+  background: var(--gold); transform: rotate(45deg); flex-shrink: 0;
+}
+
+/* Полоса Георгиевской ленты — внизу страницы */
+.geo-stripe-h {
+  height: 16px; width: 100%; flex-shrink: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    #080400 0px, #080400 14px,
+    #C8922A 14px, #C8922A 20px,
+    #080400 20px, #080400 28px
+  );
+}
+
+/* Section decorations */
+.sec-hdr {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 12px;
+}
+.sec-dot {
+  width: 8px; height: 8px;
+  background: var(--gold); transform: rotate(45deg); flex-shrink: 0;
+}
+.sec-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px; font-weight: 700; color: var(--crimson-dark);
+}
+.sec-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }
+
+.ornament {
+  text-align: center;
+  color: var(--gold); font-size: 14px;
+  letter-spacing: 8px; opacity: 0.5;
+  flex-shrink: 0;
+}
+
+/* Hint */
+.print-hint {
+  color: rgba(255,255,255,0.35);
+  font-size: 11px; text-align: center;
+  font-family: sans-serif;
+  margin-top: -12px;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     РАЗВОРОТ 1: ОБЛОЖКА (левая) + ИСТОРИЯ (правая)
+     ═══════════════════════════════════════════════ -->
+<div class="spread">
+
+  <!-- ЛЕВАЯ — ОБЛОЖКА -->
+  <div class="cover-panel">
+    <div class="cover-bg-gradient"></div>
+    <div class="cover-glow"></div>
+    <div class="cover-border"></div>
+
+    <div class="cx cx-tl"><svg viewBox="0 0 28 28" fill="none"><path d="M2 26L2 2L26 2" stroke="#C8922A" stroke-width="1.5"/><circle cx="2" cy="2" r="2" fill="#C8922A"/></svg></div>
+    <div class="cx cx-tr"><svg viewBox="0 0 28 28" fill="none"><path d="M2 26L2 2L26 2" stroke="#C8922A" stroke-width="1.5"/><circle cx="2" cy="2" r="2" fill="#C8922A"/></svg></div>
+    <div class="cx cx-bl"><svg viewBox="0 0 28 28" fill="none"><path d="M2 26L2 2L26 2" stroke="#C8922A" stroke-width="1.5"/><circle cx="2" cy="2" r="2" fill="#C8922A"/></svg></div>
+    <div class="cx cx-br"><svg viewBox="0 0 28 28" fill="none"><path d="M2 26L2 2L26 2" stroke="#C8922A" stroke-width="1.5"/><circle cx="2" cy="2" r="2" fill="#C8922A"/></svg></div>
+
+    <div class="geo-stripe-v"></div>
+
+    <div class="cover-inner">
+      <div class="cov-stars">
+        <span class="cov-star" style="font-size:14px;">★</span>
+        <span class="cov-star" style="font-size:22px;">★</span>
+        <span class="cov-star" style="font-size:14px;">★</span>
+      </div>
+
+      <div class="cov-ribbon">Великий праздник</div>
+
+      <div class="cov-shadow-year">1945</div>
+      <div class="cov-date">9 МАЯ</div>
+      <div class="cov-title">День Победы</div>
+
+      <div class="cov-divider"></div>
+
+      <p style="color:rgba(245,223,160,0.75);font-size:12.5px;line-height:1.8;text-align:center;font-style:italic;max-width:320px;margin-bottom:20px;">
+        Самый важный и торжественный праздник нашей страны — день, когда мы вспоминаем тех, кто подарил нам мирное небо над головой.
+      </p>
+
+      <div class="cov-tagline">Помним · Гордимся · Благодарим</div>
+    </div>
+  </div>
+
+  <!-- ПРАВАЯ — ИСТОРИЯ -->
+  <div class="history-panel">
+    <div class="panel-header">
+      <div class="panel-header-title">История праздника</div>
+      <div class="panel-header-sub">Откуда берёт начало День Победы</div>
+      <div class="panel-num">01</div>
+    </div>
+
+    <div class="panel-body">
+      <div class="intro-q">
+        <p>9 Мая — День Победы! В этот день в 1945 году наша страна победила в Великой Отечественной войне. В этот день мы вспоминаем всех героев, которые защищали нашу Родину, и говорим им «спасибо».</p>
+      </div>
+
+      <div class="sec-hdr">
+        <div class="sec-dot"></div>
+        <div class="sec-title">Как это было</div>
+        <div class="sec-line"></div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">1941 год</div>
+          <div class="tl-text">На нашу страну напали враги. Они хотели захватить города и сёла. Началась долгая и трудная война.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">1941–1945</div>
+          <div class="tl-text">Четыре года войны. Солдаты, врачи, рабочие — все встали на защиту Родины. Сражались за каждый город, не сдаваясь.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">9 мая 1945</div>
+          <div class="tl-text">Победа! Германия подписала капитуляцию. Этот день мы отмечаем каждый год как великий праздник.</div>
+        </div>
+      </div>
+
+      <div class="ornament">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+      <div class="two-mini">
+        <div class="mini-card">
+          <div class="mini-card-t">Великий праздник</div>
+          <p class="mini-card-p">По всей стране проходят парады, салюты и праздничные концерты. Люди выходят на улицы вместе.</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-t">День благодарности</div>
+          <p class="mini-card-p">Мы гордимся подвигом тех, кто защищал Родину. Их имена навсегда вписаны в историю страны.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="geo-stripe-h"></div>
+  </div>
+
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     РАЗВОРОТ 2: ГЕРОИ (левая) + СИМВОЛЫ (правая)
+     ═══════════════════════════════════════════════ -->
+<div class="spread">
+
+  <!-- ЛЕВАЯ — ГЕРОИ -->
+  <div class="heroes-panel">
+    <div class="panel-header">
+      <div class="panel-header-title">Герои войны</div>
+      <div class="panel-header-sub">Смелые, сильные, непобедимые</div>
+      <div class="panel-num">02</div>
+    </div>
+
+    <div class="panel-body">
+      <p style="font-size:13.5px;line-height:1.8;color:var(--crimson-dark);font-style:italic;border-left:3px solid var(--gold);padding-left:14px;flex-shrink:0;">
+        Солдаты шли в бой, защищая семьи, дома и Родину. Они были настоящими героями — смелыми, сильными и добрыми. Многие совершали подвиги, рискуя жизнью ради других.
+      </p>
+
+      <div class="heroes-grid">
+        <div class="hero-card">
+          <span class="hero-em">🪖</span>
+          <div class="hero-n">Пехотинцы</div>
+          <p class="hero-d">Сражались на земле, защищая города и сёла от врагов</p>
+        </div>
+        <div class="hero-card">
+          <span class="hero-em">✈️</span>
+          <div class="hero-n">Лётчики</div>
+          <p class="hero-d">Защищали небо, летали на боевых самолётах</p>
+        </div>
+        <div class="hero-card">
+          <span class="hero-em">⚓</span>
+          <div class="hero-n">Матросы</div>
+          <p class="hero-d">Сражались на море, защищали корабли и порты</p>
+        </div>
+      </div>
+
+      <div class="sec-hdr">
+        <div class="sec-dot"></div>
+        <div class="sec-title">Качества героев</div>
+        <div class="sec-line"></div>
+      </div>
+
+      <div class="values-row">
+        <div class="val-card">
+          <span class="val-em">🛡️</span>
+          <div class="val-t">Смелость</div>
+          <p class="val-p">Не боялись опасности и шли вперёд</p>
+        </div>
+        <div class="val-card">
+          <span class="val-em">🌍</span>
+          <div class="val-t">Любовь к Родине</div>
+          <p class="val-p">Защищали дом и близких людей</p>
+        </div>
+        <div class="val-card">
+          <span class="val-em">🕯️</span>
+          <div class="val-t">Вечная память</div>
+          <p class="val-p">Мы помним каждого и говорим спасибо</p>
+        </div>
+      </div>
+
+      <!-- 4 иконки мирной жизни -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex-shrink:0;">
+        <div style="background:var(--gold-faint);border:1px solid rgba(200,146,42,0.2);padding:10px 6px;text-align:center;">
+          <div style="font-size:18px;margin-bottom:4px;">☀️</div>
+          <div style="font-family:'Playfair Display',serif;font-size:10.5px;font-weight:700;color:var(--crimson-dark);">Мирное небо</div>
+        </div>
+        <div style="background:var(--gold-faint);border:1px solid rgba(200,146,42,0.2);padding:10px 6px;text-align:center;">
+          <div style="font-size:18px;margin-bottom:4px;">🏠</div>
+          <div style="font-family:'Playfair Display',serif;font-size:10.5px;font-weight:700;color:var(--crimson-dark);">Тёплый дом</div>
+        </div>
+        <div style="background:var(--gold-faint);border:1px solid rgba(200,146,42,0.2);padding:10px 6px;text-align:center;">
+          <div style="font-size:18px;margin-bottom:4px;">📚</div>
+          <div style="font-family:'Playfair Display',serif;font-size:10.5px;font-weight:700;color:var(--crimson-dark);">Учёба</div>
+        </div>
+        <div style="background:var(--gold-faint);border:1px solid rgba(200,146,42,0.2);padding:10px 6px;text-align:center;">
+          <div style="font-size:18px;margin-bottom:4px;">👨‍👩‍👧</div>
+          <div style="font-family:'Playfair Display',serif;font-size:10.5px;font-weight:700;color:var(--crimson-dark);">Семья</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="geo-stripe-h"></div>
+  </div>
+
+  <!-- ПРАВАЯ — СИМВОЛЫ + ЗАКЛЮЧЕНИЕ -->
+  <div class="symbols-panel">
+    <div class="symbols-panel-glow"></div>
+
+    <div class="sym-header">
+      <div class="sym-header-title">Символы и Память</div>
+      <div class="sym-header-sub">То, что объединяет нас каждый год</div>
+      <div class="sym-num">03</div>
+    </div>
+
+    <div class="sym-body">
+      <div class="sym-card">
+        <div class="sym-icon-wrap">🎗️</div>
+        <div>
+          <div class="sym-card-t">Георгиевская ленточка</div>
+          <p class="sym-card-p">Чёрно-оранжевая ленточка — символ памяти и уважения к героям. Три чёрные полоски — дым, две оранжевые — огонь победы.</p>
+        </div>
+      </div>
+      <div class="sym-card">
+        <div class="sym-icon-wrap">🔥</div>
+        <div>
+          <div class="sym-card-t">Вечный огонь</div>
+          <p class="sym-card-p">Горит у памятников и мемориалов, никогда не гаснет. Символизирует вечную память о тех, кто погиб, защищая Родину.</p>
+        </div>
+      </div>
+      <div class="sym-card">
+        <div class="sym-icon-wrap">🎖️</div>
+        <div>
+          <div class="sym-card-t">Парад Победы</div>
+          <p class="sym-card-p">Каждый год 9 Мая на Красной площади. Солдаты маршируют, техника проезжает по площади, в небе летят самолёты.</p>
+        </div>
+      </div>
+
+      <div class="closing-quote">
+        <div class="cq-text">«Никто не забыт, ничто не забыто»</div>
+        <div class="cq-attr">— Надпись на памятниках героям войны</div>
+      </div>
+    </div>
+
+    <div class="finale-bar">
+      <div class="finale-title">С Днём Победы! 🎉</div>
+      <div class="finale-actions">
+        <div class="finale-item"><div class="finale-dot"></div><span>🌟 Помним каждого героя</span></div>
+        <div class="finale-item"><div class="finale-dot"></div><span>💛 Гордимся нашей страной</span></div>
+        <div class="finale-item"><div class="finale-dot"></div><span>🕊 Мир навсегда</span></div>
+      </div>
+    </div>
+
+    <div style="height:16px;flex-shrink:0;background:repeating-linear-gradient(90deg,#080400 0px,#080400 14px,#C8922A 14px,#C8922A 20px,#080400 20px,#080400 28px);"></div>
+  </div>
+
+</div>
+
+<p class="print-hint">Для печати: Ctrl+P → A4 альбомная ориентация · без полей · фоновая графика включена</p>
+
+</body>
+</html>
